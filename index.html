@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анализатор и очиститель текста</title>
+  <style>
+    :root { color-scheme: light; --bg: #fff; --fg: #1c2330; --line: #d5d9e0; }
+    @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #15181e; --fg: #e6e8ec; --line: #353b46; } }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); max-width: 1000px; margin: 0 auto; padding: 16px; }
+    textarea { width: 100%; box-sizing: border-box; font-family: monospace; }
+    button, input[type="text"] { font: inherit; padding: 6px 10px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; align-items: center; }
+    #found { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px; }
+    #found section, .box { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; overflow-wrap: anywhere; }
+    #found h3 { margin: 4px 0; }
+    .box { white-space: pre-wrap; min-height: 24px; }
+    mark { background: #ffd43b; color: #000; }
+  </style>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Анализатор и очиститель текста</h1>
+  <p>Выполнил: Матвеев Степан Денисович, группа 04-24, ИСИП</p>
+  <textarea id="source" rows="10" placeholder="Вставьте исходный текст"></textarea>
+  <div class="bar">
+    <button type="button" id="btnSample">Вставить тестовый текст</button>
+    <button type="button" id="btnFind">Найти данные</button>
+    <button type="button" id="btnClean">Очистить текст</button>
+  </div>
+
+  <h2>Найденные данные</h2>
+  <div id="found"></div>
+
+  <h2>Очищенный текст</h2>
+  <div id="cleaned" class="box"></div>
+  <p id="charStats"></p>
+
+  <h2 id="searchTitle">Живой поиск</h2>
+  <div class="bar">
+    <input type="text" id="query" placeholder="Что найти?">
+    <label><input type="checkbox" id="caseSensitive"> Учитывать регистр</label>
+    <span id="matchCount">Найдено совпадений: 0</span>
+  </div>
+  <div id="preview" class="box"></div>
+</body>
+</html>
